@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 #
-# 01-install-base.sh -- install the always-needed Fedora packages: git and make, uv for the Python virtual environment,
-# a C++ compiler with the Python headers (miniaudio has no wheel for the newest Python, so pip builds it), and
-# ImageMagick for the frame-identity gate. One package group per script, no options; the same packages during
-# `podman build` or on a bare Fedora host.
+# 01-install-base.sh -- install the always-needed Fedora packages: git and make, a C++ compiler with the Python
+# headers (miniaudio has no wheel for the newest Python, so pip builds it), and ImageMagick for the frame-identity
+# gate. One package group per script, no options; the same packages during `podman build` or on a bare Fedora host.
 set -uo pipefail
 
 if ! command -v dnf >/dev/null 2>&1; then
@@ -27,7 +26,6 @@ dnf install -y --skip-unavailable \
     make \
     python3-devel \
     tmux \
-    uv \
     which || status=1
 
 # Pinentry for signing commits through GPG_TTY; its own line so a missing package does not fail the group above.
