@@ -2517,12 +2517,12 @@ class Game:
         draw_list: list[tuple[Callable[[], None], str]] = []
 
         def add_to_draw_list(
-            drawcall: Callable[[], None], type: str = "?"
+            drawcall: Callable[[], None], kind: str = "?"
         ) -> None:
-            draw_list.append((drawcall, type))
+            draw_list.append((drawcall, kind))
 
         def draw_points(
-            points: Sequence[PointLike], col: Colour, id: str
+            points: Sequence[PointLike], col: Colour, label: str
         ) -> None:
             # Queue a polygon, if any of its points is above the bottom of the screen
             if any(y < HEIGHT for _, y in points):
@@ -2530,7 +2530,7 @@ class Game:
                     lambda: renderer.polygon(
                         points, col, filled=OUTLINE_W == 0
                     ),
-                    id,
+                    label,
                 )
 
         is_first_track_piece_ahead: bool = True
@@ -2928,10 +2928,10 @@ class Game:
                 add_to_draw_list(drawcall, "cars")
 
         # Draw everything in draw_list, in reverse order - so that items furthest ahead are drawn first
-        for draw_call, type in reversed(draw_list):
+        for draw_call, draw_kind in reversed(draw_list):
             profiler: Profiler = Profiler()
             draw_call()
-            times[type] = times.get(type, 0) + profiler.get_ms()
+            times[draw_kind] = times.get(draw_kind, 0) + profiler.get_ms()
 
         # Is there an actual player car, or are we in demo mode?
         if self.player_car is not None:

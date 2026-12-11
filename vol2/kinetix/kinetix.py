@@ -1173,7 +1173,9 @@ class Barrel(Actor):
         # Create a list of powerup types, with each type repeated a certain
         # number of times based on its weight
         types: list[Powerup] = [
-            type for type, weight in weights.items() for _ in range(weight)
+            powerup
+            for powerup, weight in weights.items()
+            for _ in range(weight)
         ]
 
         # Randomly choose one of the types from the list. Types which
@@ -1277,7 +1279,7 @@ class Ball(Actor):
         self,
         x: float = 0,
         y: float = 0,
-        dir: Vector = DEFAULT_BALL_DIR,
+        direction: Vector = DEFAULT_BALL_DIR,
         stuck_to_bat: bool = True,
         speed: int = BALL_START_SPEED,
     ) -> None:
@@ -1290,7 +1292,7 @@ class Ball(Actor):
         # gacalc vectors are frozen, so two balls sharing one dir object cannot
         # affect each other -- changing a ball's direction rebinds self.dir to a
         # new vector rather than mutating the shared one -- so no copy is needed.
-        self.dir: Vector = dir
+        self.dir: Vector = direction
 
         self.stuck_to_bat: bool = stuck_to_bat
         self.bat_offset: float = BALL_INITIAL_OFFSET
@@ -1607,8 +1609,8 @@ class Bat(Actor):
         self.shadow.y = self.y + 16
         self.shadow.image = f"bats{int(self.current_type)}{self.frame // 4}"
 
-    def change_type(self, type: BatType) -> None:
-        self.target_type = type
+    def change_type(self, new_type: BatType) -> None:
+        self.target_type = new_type
 
     def is_portal_transition_complete(self) -> bool:
         return self.x - (self.width // 2) >= WIDTH
@@ -1793,14 +1795,14 @@ class Game:
             )
 
     def collide(
-        self, x: float, y: float, dir: Vector, r: float = BALL_RADIUS
+        self, x: float, y: float, direction: Vector, r: float = BALL_RADIUS
     ) -> Collision | None:
         # Called to check whether a ball or a bullet would collide with something if it moved in the specified direction
         # Only checks for walls and bricks, collisions with bat are handled elsewhere
         # If there's a collision with a destructible brick, the brick will take damage
 
         # Extract x and y of direction into separate variables
-        dx, dy = dir
+        dx, dy = direction
 
         if dx < 0 and x < LEFT_EDGE + r:
             return Collision(Vector(LEFT_EDGE, y), True, CollisionType.WALL)

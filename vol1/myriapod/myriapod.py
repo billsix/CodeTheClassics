@@ -717,13 +717,13 @@ class Player(Actor):
             # # It can be useful to think of the vehicle as being able to drive both forwards and backwards.
 
             # Choose the relevant direction from the above list, based on dx and dy
-            dir: int = directions[dx + 3 * dy + 4]
+            direction: int = directions[dx + 3 * dy + 4]
 
             # Every other frame, if the player is pressing a key to move in a particular direction, update the current
             # direction to rotate towards facing the new direction
-            if self.timer % 2 == 0 and dir >= 0:
+            if self.timer % 2 == 0 and direction >= 0:
                 # We first calculate the difference between the desired direction and the current direction.
-                difference: int = dir - self.direction
+                difference: int = direction - self.direction
 
                 # We use the following list to decide how much to rotate by each frame, based on difference.
                 # It's easiest to think about this by just considering the first four direction values - 0 to 3,
@@ -1022,8 +1022,8 @@ DX: list[int] = [0, 1, 0, -1]
 DY: list[int] = [-1, 0, 1, 0]
 
 
-def inverse_direction(dir: Direction) -> Direction:
-    match dir:
+def inverse_direction(direction: Direction) -> Direction:
+    match direction:
         case Direction.UP:
             return Direction.DOWN
         case Direction.RIGHT:
@@ -1033,11 +1033,11 @@ def inverse_direction(dir: Direction) -> Direction:
         case Direction.LEFT:
             return Direction.RIGHT
         case _:
-            raise ValueError(f"not a direction: {dir!r}")
+            raise ValueError(f"not a direction: {direction!r}")
 
 
-def is_horizontal(dir: Direction) -> bool:
-    return dir in (Direction.LEFT, Direction.RIGHT)
+def is_horizontal(direction: Direction) -> bool:
+    return direction in (Direction.LEFT, Direction.RIGHT)
 
 
 @dataclass(eq=False, slots=True)

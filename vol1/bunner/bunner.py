@@ -780,18 +780,20 @@ class Bunner(MyActor):
         super().__init__("blank", spawn_pos)
         self.min_y = self.y
 
-    def handle_input(self, dir: Direction) -> None:
+    def handle_input(self, direction: Direction) -> None:
         # Find row that player is trying to move to. This may or may not be the row they're currently standing on,
         # depending on whether the proposed movement would take them onto a different row
         for row in game.rows:
-            if row.y == self.y + Bunner.MOVE_DISTANCE * DY[dir]:
+            if row.y == self.y + Bunner.MOVE_DISTANCE * DY[direction]:
                 # Found the target row
                 # Can the player move to the new location? Can't move if there's something in the way
                 # (or if the new location is off the screen)
-                if row.allow_movement(self.x + Bunner.MOVE_DISTANCE * DX[dir]):
+                if row.allow_movement(
+                    self.x + Bunner.MOVE_DISTANCE * DX[direction]
+                ):
                     # It's okay to move here, so set direction and timer. Player will move one pixel per frame
                     # for the specified number of frames
-                    self.direction = dir
+                    self.direction = direction
                     self.timer = Bunner.MOVE_DISTANCE
                     game.play_sound("jump", 1)
 
