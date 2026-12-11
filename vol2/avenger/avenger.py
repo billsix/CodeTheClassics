@@ -1434,7 +1434,7 @@ class Enemy(WrapActor):
     def __init__(
         self,
         start_timer: int = 0,
-        type: EnemyType = EnemyType.LANDER,
+        kind: EnemyType = EnemyType.LANDER,
         pos: PointLike | None = None,
         start_vel: Vector | None = None,
     ) -> None:
@@ -1448,7 +1448,7 @@ class Enemy(WrapActor):
         # Call Actor constructor
         super().__init__("blank", pos)
 
-        self.type: EnemyType = type
+        self.type: EnemyType = kind
 
         match self.type:
             case EnemyType.LANDER:
@@ -1614,7 +1614,7 @@ class Enemy(WrapActor):
                         if abs(self.y - self.target_pos.y) < 10:
                             game.enemies.append(
                                 Enemy(
-                                    type=EnemyType.MUTANT,
+                                    kind=EnemyType.MUTANT,
                                     pos=self.target_human.pos,
                                 )
                             )
@@ -2050,7 +2050,7 @@ class Game:
             and self.wave_timer % (30 * 60) == 0
             and self.player.lives > 0
         ):
-            self.enemies.append(Enemy(type=EnemyType.BAITER))
+            self.enemies.append(Enemy(kind=EnemyType.BAITER))
 
         self.player.update()
 

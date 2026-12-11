@@ -1906,7 +1906,7 @@ class Enemy(GravityActor):
     def __init__(
         self,
         pos: PointLike,
-        type: int,
+        kind: int,
         biome: Biome,
         direction_x: int = 1,
         appearance_count: int = 1,
@@ -1916,16 +1916,16 @@ class Enemy(GravityActor):
 
         super().__init__(
             pos,
-            gravity_enabled=not ENEMY_TYPES_FLYING[biome][type],
-            anchor=ENEMY_TYPES_ANCHOR_POINTS[biome][type],
+            gravity_enabled=not ENEMY_TYPES_FLYING[biome][kind],
+            anchor=ENEMY_TYPES_ANCHOR_POINTS[biome][kind],
         )
 
         self.direction_x: int = direction_x
-        self.type: int = type
+        self.type: int = kind
         self.biome: Biome = biome
 
-        self.health: int = ENEMY_TYPES_HEALTH[type]
-        self.speed: int = ENEMY_TYPES_SPEED[type]
+        self.health: int = ENEMY_TYPES_HEALTH[kind]
+        self.speed: int = ENEMY_TYPES_SPEED[kind]
 
         # Flying enemies which are on their third appearance will move diagonally
         self.direction_y: int = (
