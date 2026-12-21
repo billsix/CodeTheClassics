@@ -5,7 +5,7 @@
 # PyOpenGL and miniaudio load. No options.
 set -uo pipefail
 
-dnf install -y --skip-unavailable \
+dnf install -y \
     alsa-lib \
     libdecor \
     libwayland-client \
