@@ -33,8 +33,9 @@ only dependency outside this repository is `gacalc`
   `make image|shell|shell-exec|run GAME=vol1/boing|check|format|update-pins`; the
   repository is mounted at `/ctc`, and `entrypoint/shell.sh` puts it on `PYTHONPATH` so
   `pgzero_gl` resolves when a game runs by path. `make shell` also mounts the host's
-  `~/.tmux.conf`, `~/.gitconfig` and `~/.gnupg` when present, sets the two-line prompt
-  and `GPG_TTY` from `entrypoint/dotfiles/.extrabashrc`, hides the venv name
+  `~/.tmux.conf` and `~/.gitconfig` when present (never `~/.gnupg` or `~/.ssh`: no
+  signing key or push credential enters the container), sets the two-line prompt from
+  `entrypoint/dotfiles/.extrabashrc`, hides the venv name
   (`VIRTUAL_ENV_DISABLE_PROMPT=1`), and runs `format.sh` from `/ctc` when the shell
   exits.
 - **Display flags** (`Makefile`): `XDG_SESSION_TYPE=wayland`,
