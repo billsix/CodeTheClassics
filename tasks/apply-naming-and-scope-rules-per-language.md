@@ -1,6 +1,6 @@
 # Apply the naming and scope rules, per language (Python, bash)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead William Emerison Six <billsix@gmail.com>, 2026-12-23)
 
 **Priority:** 7 (a readability sweep with no deadline)
 
@@ -86,7 +86,20 @@ This task keeps the repository's other shell scripts.
   type-check or build, tests), and record the result.
 - [ ] Write the done-record: what changed, what was left alone and why, per language.
 
+## Decisions
+
+Made by the agent at its discretion, as authorized by William Emerison Six
+<billsix@gmail.com>, 2026-12-23.
+
+1. **In scope:** `pgzero_gl/`, `tools/` (Python and bash) and `tests/`, all written by
+   the maintainer.
+2. **Out of scope:** the 11 game files under `vol1/` and `vol2/`. Their game logic is
+   Eben Upton's published code, kept behaviour-faithful so that it can be read beside
+   the book. Their engine sections are the maintainer's, but they are kept identical
+   across the games on purpose (`tasks/reference/code-the-classics-tightening.md`), so a
+   change to one is a change to all of them. The leads are listed, not applied.
+3. `entrypoint/*.sh` was done in the fleet pass of 2026-11-26.
+
 ## Open questions
 
-None recorded. Scope (the first plan step) is the executor's call under the whose-code
-rule; ask only if a tree's authorship is unclear.
+None; scope is settled under "Decisions".
