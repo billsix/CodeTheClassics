@@ -38,10 +38,11 @@ only dependency outside this repository is `gacalc`
   `entrypoint/dotfiles/.extrabashrc`, hides the venv name
   (`VIRTUAL_ENV_DISABLE_PROMPT=1`), and runs `format.sh` from `/ctc` when the shell
   exits.
-- **Display flags** (`Makefile`): `XDG_SESSION_TYPE=wayland`,
-  `PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3` (the `glfw` rpm), the Wayland socket,
-  `XAUTHORITY`, `/dev/dri`. PyPI `glfw` picks its X11-only build when `XDG_SESSION_TYPE`
-  is unset and dies with "Failed to open display".
+- **Display flags** (`Makefile`): `PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3` (the `glfw`
+  rpm), `XAUTHORITY`, `/dev/dri`, the Wayland and sound sockets that exist on the host,
+  and `XDG_SESSION_TYPE=wayland` only with a Wayland socket (without one, X11). PyPI
+  `glfw` picks its X11-only build when `XDG_SESSION_TYPE` is unset and dies with "Failed
+  to open display".
 - **Python standard:** the portable rules are
   `runClaudeInContainer/tasks/reference/python-coding-standard.md`
   (github.com/billsix/runClaudeInContainer); a green `make format` is the mechanical

@@ -26,7 +26,8 @@ so that they find the `pgzero_gl` package at the repository root. Dependencies a
 pinned in `requirements.txt` and `constraints.txt` (`make update-pins` re-resolves
 them).
 
-**Display.** The Makefile passes the Wayland socket, `XDG_SESSION_TYPE=wayland`,
+**Display.** The Makefile passes the Wayland socket and `XDG_SESSION_TYPE=wayland` (both
+only when the host has that socket; otherwise the games use X11),
 `PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3` (Fedora's dual X11 + Wayland build), `/dev/dri`
 when present and `XAUTHORITY` when set. Without them PyPI `glfw` picks its X11-only
 build (it chooses from `XDG_SESSION_TYPE`) and fails with "Authorization required" and
