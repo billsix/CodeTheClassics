@@ -32,9 +32,8 @@ out=${VERIFY_OUT:-/tmp/claude-verify}; mkdir -p "$out"
 
 if [ "${3:-}" = "--against" ]; then
   # A/B mode: the "baseline" is another working-tree file in the same dir.
-  other=$(basename "$4" .py)
   [ "$(dirname "$4")" = "$dir" ] || { echo "$base: --against file must be in $dir"; exit 1; }
-  baseline="$other"; cleanup=""
+  baseline=$(basename "$4" .py); cleanup=""
 else
   ref="${3:-HEAD}"
   baseline="_baseline_$base"

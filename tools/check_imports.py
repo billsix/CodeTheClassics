@@ -25,37 +25,38 @@ GAME_EXIT_MESSAGE: str = (
 )
 
 
-def import_module_from_path(path: pathlib.Path) -> None:
-    """Import one source file under a name unique to its path.
-
-    Args:
-        path: The ``.py`` file to import.
-
-    Raises:
-        Exception: Whatever the module raises while importing, other than
-            a game's own "run me directly" exit.
-    """
-    relative: pathlib.Path = path.relative_to(REPO).with_suffix("")
-    name: str = "ctc_" + "_".join(relative.parts)
-    spec: importlib.machinery.ModuleSpec | None = (
-        importlib.util.spec_from_file_location(name, path)
-    )
-    if spec is None or spec.loader is None:
-        raise ImportError(f"cannot load {path}")
-    module: types.ModuleType = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(module)
-    except SystemExit as stop:
-        if stop.code != GAME_EXIT_MESSAGE:
-            raise
-
-
 def main() -> int:
     """Import every module and report the failures.
 
     Returns:
         ``0`` when every module imported, ``1`` otherwise.
     """
+
+    def import_module_from_path(path: pathlib.Path) -> None:
+        """Import one source file under a name unique to its path.
+
+        Args:
+            path: The ``.py`` file to import.
+
+        Raises:
+            Exception: Whatever the module raises while importing, other than
+                a game's own "run me directly" exit.
+        """
+        name: str = "ctc_" + "_".join(
+            path.relative_to(REPO).with_suffix("").parts
+        )
+        spec: importlib.machinery.ModuleSpec | None = (
+            importlib.util.spec_from_file_location(name, path)
+        )
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {path}")
+        module: types.ModuleType = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(module)
+        except SystemExit as stop:
+            if stop.code != GAME_EXIT_MESSAGE:
+                raise
+
     sys.path.insert(0, str(REPO))
     pattern: str = sys.argv[1] if len(sys.argv) > 1 else ""
     paths: list[pathlib.Path] = sorted(
