@@ -91,8 +91,8 @@ class _Voice:
 
     def start_fadeout(self, ms: float) -> None:
         """Ramp this voice to silence over ``ms`` milliseconds, then stop it."""
-        frames: float = max(_SAMPLE_RATE * ms / 1000.0, 1.0)
-        self.fade_step = -self.fade_gain / frames
+        # spread over the fade's length in frames, at least one
+        self.fade_step = -self.fade_gain / max(_SAMPLE_RATE * ms / 1000.0, 1.0)
         self.stop_when_faded = True
 
 
@@ -191,8 +191,7 @@ class _Engine:
                     v.done = True
             else:
                 gain = v.fade_gain * v.volume
-            sl: slice = slice(filled * _CHANNELS, (filled + take) * _CHANNELS)
-            out[sl] += seg * gain
+            out[filled * _CHANNELS : (filled + take) * _CHANNELS] += seg * gain
             filled += take
 
     def _next_stream_chunk(self, v: _Voice) -> _PCM | None:
@@ -380,8 +379,6 @@ class Music:
         return None
 
     def _stream(self, path: str) -> Iterator[Any]:
-        outer: Music = self
-
         def gen() -> Iterator[Any]:
             # music streams from disk (a decoded multi-minute track would be
             # tens of MB); looping restarts the stream, so the loop seam
@@ -396,7 +393,7 @@ class Music:
                 )
                 for chunk in inner:
                     yield chunk
-                if not outer._looping:
+                if not self._looping:
                     return
 
         return gen()
