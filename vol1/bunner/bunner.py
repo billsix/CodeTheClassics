@@ -151,7 +151,10 @@ _TX, _TY, _W, _H = sympy.symbols("tx ty w h")
 #: ``MODEL.fill(tx, ty, w, h)``
 MODEL: MatrixTemplate = compose(
     [
-        translate(b=_TX * g3.Vector.e_1 + _TY * g3.Vector.e_2),
+        translate(
+            b=g3.G.from_real(_TX) * g3.Vector.e_1
+            + g3.G.from_real(_TY) * g3.Vector.e_2
+        ),
         scale_non_uniform(_W, _H, 1),
     ]
 ).to_matrix_template(g3.Vector, (_TX, _TY, _W, _H))

@@ -2,7 +2,7 @@
 #    uv pip compile requirements.txt -o constraints.txt
 cffi==2.1.1
     # via miniaudio
-gacalc==0.1.1
+gacalc==0.2.0
     # via -r requirements.txt
 glfw==2.11.0
     # via -r requirements.txt
